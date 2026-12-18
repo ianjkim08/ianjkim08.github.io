@@ -119,17 +119,6 @@ export const employment: Employment[] = [
     url: "https://aiea-lab.github.io/",
   },
   {
-    title: "Software Engineer Intern",
-    company: "Stealth Startup",
-    location: "Remote",
-    date: "June 2025 – Aug. 2025",
-    details: [
-      "Built and shipped end-to-end features for an AI-powered web application using React, TypeScript, Python, and FastAPI, translating evolving product requirements into production-ready software.",
-      "Developed REST APIs and asynchronous data pipelines integrating third-party LLM services with PostgreSQL to support reliable, low-latency production workloads.",
-      "Improved reliability with automated testing, CI/CD, structured logging, and performance monitoring.",
-    ],
-  },
-  {
     title: "Research Intern",
     company: "University of Notre Dame",
     location: "South Bend, IN",

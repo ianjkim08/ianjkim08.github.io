@@ -1,21 +1,116 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import PortfolioContent from '../components/PortfolioContent.astro';
-import { projects, employment, education, honors, skills, socialLinks, about } from '../data/portfolio';
+import Page from '../layouts/Page.astro'
+import { projects, employment, education, honors, skills, socialLinks, about } from '../data/portfolio'
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Ian Kim',
+  url: 'https://ianjkim08.github.io',
+  image: 'https://ianjkim08.github.io/ian_kim.jpg',
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'University of Chicago' },
+  sameAs: [socialLinks.github, socialLinks.linkedin]
+}
 ---
-<Layout title="Ian Kim - Computational Math & CS">
-	<div class="boot-overlay" aria-hidden="true">
-		<span>[ booting portfolio ]</span>
-	</div>
-	<main class="app">
-		<PortfolioContent
-			projects={projects}
-			employment={employment}
-			education={education}
-			honors={honors}
-			skills={skills}
-			socialLinks={socialLinks}
-			about={about}
-		/>
-	</main>
-</Layout>
+
+<Page title="Ian Kim">
+  <script type="application/ld+json" set:html={JSON.stringify(person)} />
+
+  <section class="intro">
+    <h1>Ian Kim</h1>
+    <p class="lead">{about}</p>
+    <p class="small links">
+      <a href={socialLinks.github}>github</a>
+      <a href={socialLinks.linkedin}>linkedin</a>
+      <a href={socialLinks.resume}>resume</a>
+      <a href="/notes/">reading notes</a>
+    </p>
+  </section>
+
+  <section>
+    <h2 class="label">Experience</h2>
+    {
+      employment.map((job) => (
+        <div class="entry">
+          <div class="row">
+            <h3>{job.title}</h3>
+            <span class="small">{job.date}</span>
+          </div>
+          <p class="small">
+            {job.url ? <a href={job.url}>{job.company}</a> : job.company}, {job.location}
+          </p>
+          <ul>
+            {job.details.map((d) => <li>{d}</li>)}
+          </ul>
+        </div>
+      ))
+    }
+  </section>
+
+  <section>
+    <h2 class="label">Projects</h2>
+    {
+      projects.map((p) => (
+        <div class="entry">
+          <div class="row">
+            <h3>{p.projectUrl ? <a href={p.projectUrl}>{p.title}</a> : p.title}</h3>
+            {p.githubUrl && <a class="small" href={p.githubUrl}>code</a>}
+          </div>
+          <p class="small">{p.tags.join(', ')}</p>
+          <p>{p.description}</p>
+        </div>
+      ))
+    }
+  </section>
+
+  <section>
+    <h2 class="label">Education</h2>
+    {
+      education.map((e) => (
+        <div class="entry">
+          <div class="row">
+            <h3>{e.school}</h3>
+            {e.date && <span class="small">{e.date}</span>}
+          </div>
+          <p class="small">{e.title}</p>
+          <dl>
+            {e.details.map((d) => (
+              <>
+                <dt>{d.label}</dt>
+                <dd>{d.value}</dd>
+              </>
+            ))}
+          </dl>
+        </div>
+      ))
+    }
+  </section>
+
+  <section>
+    <h2 class="label">Honors</h2>
+    <ul class="plain">
+      {
+        honors.map((h) => (
+          <li>
+            <span>{h.title}</span>
+            <span class="small">{h.organization}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="label">Skills</h2>
+    <dl>
+      {
+        skills.map((s) => (
+          <>
+            <dt>{s.category}</dt>
+            <dd>{s.items.join(', ')}</dd>
+          </>
+        ))
+      }
+    </dl>
+  </section>
+</Page>

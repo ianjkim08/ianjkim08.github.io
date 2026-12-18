@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content'
+import Page from '../../layouts/Page.astro'
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes')
+  return notes.map((note) => ({ params: { id: note.id }, props: { note } }))
+}
+
+const { note } = Astro.props
+const d = note.data
+const { Content } = await render(note)
+---
+
+<Page title={`${d.title} — Ian Kim`} description={d.summary}>
+  <a class="back" href="/notes/">&larr; all notes</a>
+
+  <div class="head">
+    <h1>{d.title}</h1>
+    <div class="small">
+      <span>{d.authors}</span>
+      <span>{d.venue ? `${d.venue}` : d.year}</span>
+      {d.url && <span><a href={d.url} rel="noopener">paper</a></span>}
+    </div>
+  </div>
+
+  <article class="note">
+    <Content />
+  </article>
+</Page>

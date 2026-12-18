@@ -3,7 +3,6 @@ export interface Project {
   description: string;
   tags: string[];
   type: string;
-  motif: string;
   githubUrl?: string;
   projectUrl?: string;
 }
@@ -33,14 +32,9 @@ export interface Honor {
   description: string;
 }
 
-export interface SkillItem {
-  name: string;
-  iconUrl: string;
-}
-
 export interface SkillCategory {
   category: string;
-  items: SkillItem[];
+  items: string[];
 }
 
 export interface SocialLinks {
@@ -56,7 +50,6 @@ export const projects: Project[] = [
       "Engineered a single-writer limit-order-book supporting limit, market, IOC, and FOK orders with price-time priority, preallocated storage, fixed-capacity order indexing, journaling, snapshots, and deterministic replay. Built a nonblocking Linux epoll TCP gateway and benchmarked 17.70M orders/sec median across nine CPU-pinned 20M-operation trials, with correctness verified through differential testing, malformed-frame testing, sanitizers, and CI.",
     tags: ["C++20", "CMake", "Linux epoll", "SPSC"],
     type: "Systems Engine",
-    motif: "order-book",
     githubUrl: "https://github.com/ianjkim08/deterministic-matching-engine",
   },
   {
@@ -65,7 +58,6 @@ export const projects: Project[] = [
       "Built a sharded time-series storage engine with independent write-ahead logs, atomic manifests, immutable segments, indexed tag and regex queries, bounded subscriptions, and disk-aware multi-level compaction. Designed a durable primary-replica protocol with global log positions, contiguous progress watermarks, offline replica catch-up, and checkpoint-based replication-journal garbage collection, validated by 47 tests and process-level crash and fault injection.",
     tags: ["C++20", "CMake", "TCP/IP", "Replication"],
     type: "Storage Engine",
-    motif: "sharded-log",
     githubUrl:
       "https://github.com/ianjkim08/crash-resilient-sharded-time-series-engine",
   },
@@ -75,7 +67,6 @@ export const projects: Project[] = [
       "Researching large language model interpretability at the UCSC AIEA Laboratory by reproducing published experiments, analyzing neuron-level representations, and evaluating transformer models on NLI benchmarks.",
     tags: ["PyTorch", "Hugging Face", "Transformers", "NLI"],
     type: "AI Research",
-    motif: "model-trace",
     githubUrl: "https://github.com/aiea-lab",
     projectUrl: "https://aiea-lab.github.io/",
   },
@@ -85,7 +76,6 @@ export const projects: Project[] = [
       "Built an interactive location-planning MVP for food trucks and pop-up vendors, scoring candidate stops by weather, access, demand, competition, and permit readiness. Integrated Leaflet maps and the Weather.gov API to capture real coordinates, auto-score weather fit, generate route recommendations, and export reports.",
     tags: ["JavaScript", "Leaflet", "OpenStreetMap", "Weather.gov API"],
     type: "Location Tool",
-    motif: "route-map",
     githubUrl: "https://github.com/ianjkim08/geogrub",
     projectUrl: "https://ianjkim08.github.io/geogrub/",
   },
@@ -95,7 +85,6 @@ export const projects: Project[] = [
       "Built an interactive historical mapping project that visualizes historical and geographic data using Mapbox and QGIS. The project involved collecting and organizing datasets, building map layers, and creating a web interface that lets users explore historical information spatially.",
     tags: ["Mapbox", "QGIS", "GIS", "Data Visualization"],
     type: "Historical GIS",
-    motif: "archive-map",
     githubUrl: "https://github.com/ianjkim08/hanistry",
     projectUrl: "https://hanistry.vercel.app/",
   },
@@ -105,7 +94,6 @@ export const projects: Project[] = [
       "Original mixed-methods research paper examining generational differences in Korean-American perspectives on Korean reunification, using bilingual survey design and statistical analysis.",
     tags: ["Research", "SPSS", "ANOVA", "Chi-Square"],
     type: "Data Research",
-    motif: "survey-grid",
   },
   {
     title: "GPA Calculator",
@@ -113,7 +101,6 @@ export const projects: Project[] = [
       "Built and maintained an academic planning spreadsheet on Google Sheets for over two years. The spreadsheet can model GPA outcomes, course schedules, degree requirements, and extracurricular opportunities.",
     tags: ["Google Sheets", "Academic Planning", "GPA Modeling", "Data"],
     type: "Planning Tool",
-    motif: "sheet-model",
     projectUrl:
       "https://docs.google.com/spreadsheets/d/1s-JexTdmoTcNbIxoktxuHhE6MTaSZaptYqNakk3pXWk/edit?usp=sharing",
   },
@@ -258,100 +245,19 @@ export const honors: Honor[] = [
 export const skills: SkillCategory[] = [
   {
     category: "Languages",
-    items: [
-      {
-        name: "Python",
-        iconUrl:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
-      },
-      {
-        name: "Java",
-        iconUrl:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
-      },
-      {
-        name: "HTML",
-        iconUrl:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
-      },
-      {
-        name: "CSS",
-        iconUrl:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
-      },
-      {
-        name: "JavaScript",
-        iconUrl:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
-      },
-    ],
+    items: ["Python", "Java", "HTML", "CSS", "JavaScript"],
   },
   {
     category: "Tools",
-    items: [
-      {
-        name: "Git",
-        iconUrl:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-      },
-      {
-        name: "GitHub",
-        iconUrl:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
-      },
-    ],
+    items: ["Git", "GitHub"],
   },
   {
     category: "Certifications",
-    items: [
-      {
-        name: "AWS Cloud Practitioner",
-        iconUrl:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
-      },
-      {
-        name: "IT Specialist - Java",
-        iconUrl:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
-      },
-    ],
+    items: ["AWS Cloud Practitioner", "IT Specialist - Java"],
   },
   {
     category: "Coursework",
-    items: [
-      {
-        name: "Data Structures",
-        iconUrl:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
-      },
-      {
-        name: "Elements of Data Science",
-        iconUrl:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
-      },
-      {
-        name: "Systems Programming",
-        iconUrl:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg",
-      },
-      {
-        name: "Abstract Linear Algebra",
-        iconUrl: "/math-sigma.svg",
-      },
-      {
-        name: "Statistical Methods & Applications",
-        iconUrl: "/math-sigma.svg",
-      },
-      {
-        name: "Proof-Based Honors Calculus I-III",
-        iconUrl: "/math-sigma.svg",
-      },
-      {
-        name: "Cloud Computing",
-        iconUrl:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
-      },
-    ],
+    items: ["Data Structures", "Elements of Data Science", "Systems Programming", "Abstract Linear Algebra", "Statistical Methods & Applications", "Proof-Based Honors Calculus I-III", "Cloud Computing"],
   },
 ];
 

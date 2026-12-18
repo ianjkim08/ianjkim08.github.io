@@ -1,0 +1,78 @@
+---
+import { getCollection } from 'astro:content'
+import Page from '../../layouts/Page.astro'
+
+const notes = (await getCollection('notes')).sort(
+  (a, b) => b.data.year - a.data.year
+)
+const tags = [...new Set(notes.flatMap((n) => n.data.tags))].sort()
+
+const haystack = (n: (typeof notes)[number]) =>
+  [n.data.title, n.data.authors, n.data.summary, n.data.tags.join(' '), n.body ?? '']
+    .join(' ')
+    .replace(/[$#*_`>\[\]()]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .toLowerCase()
+---
+
+<Page title="Reading notes — Ian Kim" description="Notes on papers Ian Kim has read.">
+  <h1>Reading notes</h1>
+  <p class="lead">
+    Short write-ups of papers I've read: what they set out to do, what they
+    found, and what I made of them.
+  </p>
+
+  <div class="tools">
+    <div class="tags" role="group" aria-label="Filter by tag">
+      <button type="button" data-tag="" aria-pressed="true">all</button>
+      {tags.map((t) => <button type="button" data-tag={t} aria-pressed="false">{t}</button>)}
+    </div>
+    <input id="find" aria-label="Search notes" class="find" type="search" placeholder="search" autocomplete="off" />
+  </div>
+
+  <ul class="list">
+    {
+      notes.map((n) => (
+        <li data-tags={n.data.tags.join(' ')} data-text={haystack(n)}>
+          <span class="yr">{n.data.year}</span>
+          <div>
+            <a class="t" href={`/notes/${n.id}/`}>{n.data.title}</a>
+            <p>{n.data.summary}</p>
+            <div class="small">{n.data.tags.join(', ')}</div>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="none">Nothing here matches.</p>
+</Page>
+
+<script>
+  const rows = [...document.querySelectorAll<HTMLElement>('.list li')]
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.tags button')]
+  const input = document.getElementById('find') as HTMLInputElement
+  const none = document.querySelector('.none')!
+  let tag = ''
+
+  function update() {
+    const q = input.value.trim().toLowerCase()
+    let shown = 0
+    for (const row of rows) {
+      const ok =
+        (!tag || row.dataset.tags!.split(' ').includes(tag)) &&
+        (!q || row.dataset.text!.includes(q))
+      row.hidden = !ok
+      if (ok) shown++
+    }
+    none.classList.toggle('on', shown === 0)
+  }
+
+  for (const b of buttons) {
+    b.addEventListener('click', () => {
+      tag = b.dataset.tag!
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
+      update()
+    })
+  }
+  input.addEventListener('input', update)
+</script>

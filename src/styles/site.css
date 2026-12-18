@@ -105,7 +105,7 @@ dd { margin: 0.1rem 0 0; }
 .tools {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
+  gap: 1rem 1.5rem;
   align-items: baseline;
   margin: 3rem 0 1.25rem;
   font: 0.78rem var(--mono);
@@ -121,8 +121,8 @@ dd { margin: 0.1rem 0 0; }
 .tags button:focus-visible, .find:focus-visible { outline: 1px dotted var(--mark); outline-offset: 3px; }
 
 .find {
-  margin-left: auto;
-  width: 11rem;
+  order: -1;
+  width: 100%;
   background: none;
   border: 0;
   border-bottom: 1px solid var(--line);
@@ -167,7 +167,6 @@ dd { margin: 0.1rem 0 0; }
   html { font-size: 17px; }
   body { padding-top: 2rem; }
   .top { margin-bottom: 2.75rem; }
-  .find { margin: 0.5rem 0 0; width: 100%; }
   .list li { grid-template-columns: 1fr; }
   .list .yr { line-height: 1.4; }
   .row, .plain li { flex-direction: column; gap: 0; }

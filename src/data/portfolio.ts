@@ -45,18 +45,18 @@ export interface SocialLinks {
 
 export const projects: Project[] = [
   {
-    title: "Deterministic Low-Latency Matching Engine",
+    title: "Deterministic Low-Latency Matching Engine & TCP Gateway",
     description:
-      "Engineered a single-writer limit-order-book supporting limit, market, IOC, and FOK orders with price-time priority, preallocated storage, fixed-capacity order indexing, journaling, snapshots, and deterministic replay. Built a nonblocking Linux epoll TCP gateway and benchmarked 17.70M orders/sec median across nine CPU-pinned 20M-operation trials, with correctness verified through differential testing, malformed-frame testing, sanitizers, and CI.",
-    tags: ["C++20", "CMake", "Linux epoll", "SPSC"],
+      "Engineered a single-writer limit-order-book supporting limit, market, IOC, and FOK orders with price-time priority, preallocated storage, fixed-capacity order indexing, journaling, snapshots, and deterministic replay. Built a nonblocking Linux epoll TCP gateway and versioned binary protocol with per-session sequencing, pre-trade limits, bounded SPSC transport, and explicit backpressure handling. Benchmarked 17.70M orders/sec median across nine CPU-pinned 20M-operation trials with 100 ns p50 and 600 ns worst-trial p99.9 core latency, verified through 50K-command differential testing, 100K malformed frames, ASan/UBSan, and Linux/Windows CI.",
+    tags: ["C++20", "Linux epoll", "SPSC", "CMake"],
     type: "Systems Engine",
     githubUrl: "https://github.com/ianjkim08/deterministic-matching-engine",
   },
   {
     title: "Crash-Resilient Sharded Time-Series Engine",
     description:
-      "Built a sharded time-series storage engine with independent write-ahead logs, atomic manifests, immutable segments, indexed tag and regex queries, bounded subscriptions, and disk-aware multi-level compaction. Designed a durable primary-replica protocol with global log positions, contiguous progress watermarks, offline replica catch-up, and checkpoint-based replication-journal garbage collection, validated by 47 tests and process-level crash and fault injection.",
-    tags: ["C++20", "CMake", "TCP/IP", "Replication"],
+      "Built a sharded time-series storage engine with independent write-ahead logs, atomic manifests, immutable segments, indexed tag/regex queries, bounded subscriptions, and disk-aware multi-level compaction. Designed a durable primary-replica protocol with global log positions, gap rejection, idempotent retries, offline replica catch-up, and checkpoint-based replication-journal garbage collection. Benchmarked 95.1K median points/sec and 289 µs p99 exact-query latency, validated by 47 tests, process-level crash/fault injection, and GCC/Clang/MSVC sanitizer CI.",
+    tags: ["C++20", "CMake", "TCP/IP", "Storage Engines", "Replication"],
     type: "Storage Engine",
     githubUrl:
       "https://github.com/ianjkim08/crash-resilient-sharded-time-series-engine",
@@ -150,6 +150,16 @@ export const employment: Employment[] = [
       "Performed statistical analyses (ANOVA, chi-square, Cohen’s d) in SPSS to identify significant generational differences.",
     ],
   },
+  {
+    title: "Math Instructor",
+    company: "Mathnasium",
+    location: "Houston, TX",
+    date: "July 2024 – Feb. 2025",
+    details: [
+      "Taught 200+ students, ranging from grades K-12, in small group instruction across arithmetic, algebra, and geometry.",
+      "Instructed up to 6 students simultaneously while adapting explanations to different learning styles.",
+    ],
+  },
 ];
 
 export const education: Education[] = [
@@ -157,11 +167,11 @@ export const education: Education[] = [
     title: "B.S. in Computational & Applied Mathematics and Computer Science",
     school: "University of Chicago",
     location: "Chicago, IL",
-    date: "Expected June 2028",
+    date: "Expected June 2029",
     details: [
       { label: "Specializations", value: "Machine Learning" },
-      { label: "Activities", value: "AI, CS, & Data Science Career Cohort; NYC Business CEW" },
-      { label: "Relevant Coursework", value: "Data Structures & Algorithms; Systems Programming; Abstract Linear Algebra; Statistical Methods & Applications; Honors Proof-Based Calculus I–II" },
+      { label: "Activities", value: "AI, CS, & Data Science Career Cohort; UChicago ACM; Derivatives of Data Science; UChicago Poker Club" },
+      { label: "Planned Coursework", value: "Data Structures & Algorithms; Systems Programming; Abstract Linear Algebra; Statistical Methods & Applications; Honors Proof-Based Calculus I–III" },
       { label: "Honors", value: "University Scholar (Merit Scholarship)" },
     ],
   },
@@ -203,10 +213,10 @@ export const honors: Honor[] = [
   {
     title: "AP Scholar with Distinction",
     organization: "College Board",
-    date: "13 AP Exams",
+    date: "14 AP Exams",
     category: "Academic",
     description:
-      "Earned 5s on 13 AP exams and received AP Scholar with Distinction recognition.",
+      "Earned 5s on 14 AP exams and received AP Scholar with Distinction recognition.",
   },
   {
     title: "Economics State Finalist",
@@ -233,7 +243,7 @@ export const honors: Honor[] = [
       "Earned 3rd Place in Art at Texas Frisco State and 3rd Place in Essay at Texas Region VII.",
   },
   {
-    title: "Quiz Bowl Recognition",
+    title: "Quiz Bowl Nationals Qualifier (5x)",
     organization: "Quiz Bowl",
     date: "State and National",
     category: "Quiz Bowl",
@@ -245,19 +255,19 @@ export const honors: Honor[] = [
 export const skills: SkillCategory[] = [
   {
     category: "Languages",
-    items: ["Python", "Java", "HTML", "CSS", "JavaScript"],
+    items: ["C++", "Python", "TypeScript", "Java", "JavaScript", "SQL", "HTML/CSS"],
   },
   {
-    category: "Tools",
-    items: ["Git", "GitHub"],
+    category: "ML & Systems",
+    items: ["PyTorch", "Hugging Face Transformers", "TensorFlow", "Docker", "Linux", "Git", "CMake", "PostgreSQL"],
+  },
+  {
+    category: "Frameworks",
+    items: ["React", "FastAPI"],
   },
   {
     category: "Certifications",
-    items: ["AWS Cloud Practitioner", "IT Specialist - Java"],
-  },
-  {
-    category: "Coursework",
-    items: ["Data Structures", "Elements of Data Science", "Systems Programming", "Abstract Linear Algebra", "Statistical Methods & Applications", "Proof-Based Honors Calculus I-III", "Cloud Computing"],
+    items: ["AWS Certified Cloud Practitioner", "Certiport IT Specialist - Java"],
   },
 ];
 

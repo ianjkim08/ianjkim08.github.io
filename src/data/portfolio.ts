@@ -267,4 +267,4 @@ export const socialLinks: SocialLinks = {
 };
 
 export const about =
-  "I'm a math and computer science student at UChicago with an interest in quantitative research, AI, and machine learning.";
+  "hi, i'm ian. i study math + cs at uchicago (mostly into ml, ai, and quant stuff). right now i'm doing llm interpretability research at ucsc's aiea lab, and i like building fast systems in c++ on the side";

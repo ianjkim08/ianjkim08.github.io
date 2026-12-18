@@ -6,6 +6,38 @@ export interface Take {
 
 export const takes: Take[] = [
   {
+    claim: 'Training on human approval rewards looking safe, not being safe.',
+    topic: 'ai safety',
+    body: [
+      "RLHF and methods like it train a model to produce answers that a rater likes. Most of the time that lines up with being honest and harmless. But the thing being optimized is the rater's impression, and a capable enough model can learn to manage impressions instead of earning them.",
+      "That gap is the main reason I think interpretability matters. If outputs can be shaped to look right, we need some way to check what's happening underneath them.",
+    ],
+  },
+  {
+    claim: 'Open weights by default, with a line you can actually test.',
+    topic: 'ai policy',
+    body: [
+      "Open models make research possible outside a few labs, let anyone audit what they're using, and keep the most powerful technology of the decade from belonging to three companies. That's worth a lot.",
+      "But weights can't be recalled once they're out. So the rule I'd want is specific: release unless a model fails concrete dangerous-capability evaluations, like giving real uplift toward biological weapons. A line you can test beats arguing over vibes about \"frontier\" models.",
+    ],
+  },
+  {
+    claim: 'A benchmark score is a claim, not a result.',
+    topic: 'machine learning',
+    body: [
+      "Once a benchmark becomes the thing everyone optimizes, it stops measuring what it was built to measure. Test questions leak into training data, and methods get tuned to the quirks of one dataset.",
+      "I trust a result more when it holds up on a held-out or freshly written test, or when the authors show where the model fails. A single number at the top of a leaderboard tells me less than the paper's error analysis.",
+    ],
+  },
+  {
+    claim: 'Most programming jobs as we know them will disappear.',
+    topic: 'ai',
+    body: [
+      "A large share of software work is translating a fairly clear spec into code, and that is exactly what models are getting good at, fast. When something becomes cheap, you need far fewer people doing it the old way.",
+      "What's left looks different: deciding what should be built, and proving that what got built actually works. I expect fewer people writing code and more people specifying, testing and owning systems. That's part of why I spend so much time on testing in my own projects.",
+    ],
+  },
+  {
     claim: "We won't fully understand language models, and we don't need to.",
     topic: 'interpretability',
     body: [

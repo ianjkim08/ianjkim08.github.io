@@ -68,7 +68,24 @@ p, ul, ol { margin: 0 0 1rem; }
 
 /* home */
 .intro { margin-bottom: 3.5rem; }
-.links a + a { margin-left: 1.1rem; }
+.avatar {
+  display: block;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1.25rem;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; }
+.links a { white-space: nowrap; }
 .label {
   font: 0.75rem var(--mono);
   text-transform: lowercase;

@@ -17,7 +17,8 @@ const person = {
   <script type="application/ld+json" set:html={JSON.stringify(person)} />
 
   <section class="intro">
-    <h1>Ian Kim</h1>
+    <h1 class="sr-only">Ian Kim</h1>
+    <img class="avatar" src="/ian_kim.jpg" alt="Photo of Ian Kim" width="800" height="800" />
     <p class="lead">{about}</p>
     <p class="small links">
       <a href={socialLinks.github}>github</a>

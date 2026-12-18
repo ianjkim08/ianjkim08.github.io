@@ -64,7 +64,7 @@ export const projects: Project[] = [
   {
     title: "UC Santa Cruz AIEA Lab",
     description:
-      "Researching large language model interpretability at the UCSC AIEA Laboratory by reproducing published experiments, analyzing neuron-level representations, and evaluating transformer models on NLI benchmarks.",
+      "Researched large language model interpretability at the UCSC AIEA Laboratory by reproducing published experiments, analyzing neuron-level representations, and evaluating transformer models on NLI benchmarks.",
     tags: ["PyTorch", "Hugging Face", "Transformers", "NLI"],
     type: "AI Research",
     githubUrl: "https://github.com/aiea-lab",
@@ -111,10 +111,10 @@ export const employment: Employment[] = [
     title: "Machine Learning Research Intern",
     company: "University of California, Santa Cruz AIEA Laboratory",
     location: "Santa Cruz, CA",
-    date: "June 2026 – Present",
+    date: "June 2026 – Sept. 2026",
     details: [
-      "Conducting research under Dr. Leilani Gilpin on large language model (LLM) interpretability, reproducing published experiments, and analyzing neuron-level representations using PyTorch and Hugging Face.",
-      "Fine-tuning and evaluating transformer models on Natural Language Inference (NLI) benchmarks while leveraging GPU computing and reproducible machine learning workflows.",
+      "Conducted research under Dr. Leilani Gilpin on large language model (LLM) interpretability, reproduced published experiments, and analyzed neuron-level representations using PyTorch and Hugging Face.",
+      "Fine-tuned and evaluated transformer models on Natural Language Inference (NLI) benchmarks, leveraging GPU computing and reproducible machine learning workflows.",
     ],
     url: "https://aiea-lab.github.io/",
   },
@@ -267,4 +267,4 @@ export const socialLinks: SocialLinks = {
 };
 
 export const about =
-  "hi, i'm ian. i study math + cs at uchicago (mostly into ml, ai, and quant stuff). right now i'm doing llm interpretability research at ucsc's aiea lab, and i like building fast systems in c++ on the side";
+  "hi, i'm ian. i study math + cs at uchicago (mostly into ml, ai, and quant stuff). this past summer i did llm interpretability research at ucsc's aiea lab";

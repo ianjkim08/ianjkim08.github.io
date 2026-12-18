@@ -94,6 +94,13 @@ dd { margin: 0.1rem 0 0; }
 .plain li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.35rem 0; font-size: 0.95rem; }
 .plain .small { text-align: right; }
 
+/* takes */
+.takes { list-style: none; padding: 0; margin: 3rem 0 0; }
+.takes li { padding: 2rem 0; border-top: 1px solid var(--line); }
+.takes .small { margin: 0 0 0.3rem; }
+.takes h2 { margin: 0 0 0.75rem; font-size: 1.15rem; }
+.takes p:not(.small) { font-size: 0.97rem; }
+
 /* controls */
 .tools {
   display: flex;

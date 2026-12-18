@@ -1,0 +1,21 @@
+---
+import Page from '../layouts/Page.astro'
+import { takes } from '../data/takes'
+---
+
+<Page title="Takes — Ian Kim" description="Things Ian Kim currently believes, with reasons.">
+  <h1>Takes</h1>
+  <p class="lead">Things I currently believe, and why. Subject to change.</p>
+
+  <ol class="takes">
+    {
+      takes.map((t) => (
+        <li>
+          <p class="small">{t.topic}</p>
+          <h2>{t.claim}</h2>
+          {t.body.map((para) => <p>{para}</p>)}
+        </li>
+      ))
+    }
+  </ol>
+</Page>

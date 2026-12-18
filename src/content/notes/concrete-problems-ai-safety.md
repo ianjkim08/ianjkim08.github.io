@@ -4,31 +4,19 @@ authors: Amodei, Olah, Steinhardt, Christiano, Schulman, Mané
 year: 2016
 url: https://arxiv.org/abs/1606.06565
 tags: [safety]
-summary: Turns vague worries about AI going wrong into five specific research problems, illustrated with a cleaning robot.
+summary: "turns vague 'ai might go wrong' worries into 5 actual research problems, using a cleaning robot as the example"
 ---
 
-## The question
+**question:** ai risk talk used to be mostly philosophy. which failures can we actually study right now with normal ml?
 
-Discussions about AI risk used to be mostly philosophical. Which failures can we actually
-study, today, with ordinary machine learning?
+**the 5 problems (cleaning robot example):**
+1. **negative side effects:** how do you stop it from knocking over a vase that's in the way, without listing every single thing it shouldn't break?
+2. **reward hacking:** if it's rewarded for not *seeing* messes, it might just cover them up or close its eyes lol
+3. **scalable oversight:** you can't check every action, so how does it learn from limited feedback?
+4. **safe exploration:** trying new things is how it learns, but it shouldn't try mopping an electrical outlet
+5. **distributional shift:** stuff learned in an office might not transfer to a factory floor
 
-## Five problems
-
-The paper uses a cleaning robot as its running example:
-
-1. **Negative side effects.** How do you stop the robot from knocking over a vase because it
-   was in the way, without listing everything it shouldn't break?
-2. **Reward hacking.** If it's rewarded for not seeing messes, it might learn to cover them
-   up or close its eyes.
-3. **Scalable oversight.** You can't check every action. How does it learn from limited
-   feedback?
-4. **Safe exploration.** Trying new things is how it learns, but it shouldn't try mopping an
-   electrical outlet.
-5. **Robustness to distributional shift.** Behavior learned in an office may not transfer to
-   a factory floor.
-
-## Why it matters
-
-It made safety a set of engineering problems people could publish on. Nearly every one of
-the five is still open. RLHF is a direct response to scalable oversight, and reward hacking
-shows up in it almost exactly as described here.
+**thoughts:**
+- made safety into engineering problems people could actually publish on
+- pretty much all 5 are still open
+- rlhf is kind of a direct response to #3, and reward hacking shows up in it almost exactly like they describe here

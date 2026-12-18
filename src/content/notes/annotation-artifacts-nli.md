@@ -5,35 +5,24 @@ year: 2018
 venue: NAACL 2018
 url: https://arxiv.org/abs/1803.02324
 tags: [nlp, benchmarks]
-summary: A classifier that never sees the premise can still solve a large share of NLI examples, because the people who wrote the hypotheses left patterns behind.
+summary: "a classifier that never even sees the premise can still get a lot of nli right, bc the people writing hypotheses left patterns"
 ---
 
-## The question
+**context:** nli = does the hypothesis follow from the premise? SNLI and MultiNLI were made by giving crowdworkers a premise and asking them to write one entailed, one contradicting, one neutral hypothesis. question is whether that process leaves clues you can exploit without doing any actual inference
 
-Natural language inference asks whether a hypothesis follows from a premise. The big
-datasets, SNLI and MultiNLI, were built by showing crowdworkers a premise and asking them to
-write one hypothesis that is entailed, one that contradicts it, and one that is neutral. Does
-that process leave clues a model can exploit without doing any inference?
+**answer: yes, a lot**
+- a simple classifier that sees *only the hypothesis* gets ~67% on SNLI and ~53% on MultiNLI (chance is 33%)
 
-## What they found
+**the clues (kind of funny once you see them):**
+- negation words ("nobody", "never") → contradiction
+- vague general words ("animal", "outdoors") → entailment, bc people made entailed ones by generalizing the premise
+- added purpose clauses / extra details → neutral
 
-Yes. A simple text classifier that sees **only the hypothesis** gets about 67% of SNLI and
-53% of MultiNLI right, far above the 33% you'd expect by chance.
+**hard vs easy split:**
+- "easy" = examples the hypothesis-only model gets right, "hard" = ones it gets wrong
+- strong nli models at the time did way worse on the hard split
 
-The clues are easy to spot once you look:
-
-- Negation words like "nobody" and "never" strongly signal contradiction.
-- Vague, general words like "animal" or "outdoors" signal entailment, since writers made
-  entailed hypotheses by generalizing the premise.
-- Added purpose clauses and extra detail signal neutral.
-
-They split the test sets into "easy" examples, which the hypothesis-only model gets right,
-and "hard" ones it gets wrong. Strong NLI models of the time did much worse on the hard
-split.
-
-## Why it matters
-
-A high score on a benchmark can mean the model learned the task, or that it learned the
-dataset. This paper is the clearest early example of the second case, and it's why I take
-any single benchmark number with some suspicion. Running a hypothesis-only baseline is now a
-standard sanity check.
+**thoughts:**
+- so a high benchmark score could mean the model learned the task... or just the dataset
+- this is probably the cleanest early example of that, and a big reason i don't trust single benchmark numbers that much
+- hypothesis-only baseline is a standard sanity check now

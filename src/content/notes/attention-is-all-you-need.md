@@ -5,47 +5,28 @@ year: 2017
 venue: NeurIPS 2017
 url: https://arxiv.org/abs/1706.03762
 tags: [architecture, nlp]
-summary: Drops recurrence and convolution entirely and builds a translation model out of attention alone. The result is the Transformer.
+summary: "the transformer paper. no recurrence, no convolutions, just attention (and it trains way faster)"
 ---
 
-## The question
+**what they're asking:** rnns read one token at a time, which is slow to train and bad at linking words that are far apart. can attention do the whole thing by itself?
 
-Sequence models at the time were mostly RNNs, sometimes with attention bolted on.
-Recurrence forces you to process tokens one after another, which makes training slow
-and makes it hard to connect tokens that are far apart. Can attention do the whole job
-by itself?
-
-## The idea
-
-Every token produces a query, a key and a value. Each output is a weighted average of
-the values, weighted by how well that token's query matches every key:
+**the setup:**
+- every token makes a query, a key and a value
+- output = weighted avg of the values, weighted by how well the query matches each key
 
 $$
 \text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right) V
 $$
 
-The $\sqrt{d_k}$ keeps the dot products from growing with dimension and pushing the
-softmax into regions with tiny gradients. Running several of these in parallel
-(multi-head attention) lets the model look for different kinds of relationships at once.
-Since nothing in this is order-aware, position is added back in with sinusoidal
-encodings.
+- why divide by $\sqrt{d_k}$? dot products get big as dimension grows, which pushes the softmax into flat regions where gradients are tiny
+- multi-head = several of these in parallel so different heads can look for different relationships
+- nothing here knows about word order, so they add sinusoidal position encodings
+- base model: 6 encoder + 6 decoder layers, $d_\text{model} = 512$, 8 heads
 
-The base model is six encoder layers and six decoder layers, $d_\text{model} = 512$,
-eight heads.
+**numbers:**
+- 28.4 BLEU on WMT14 en→de, 41.8 on en→fr (beat previous best incl. ensembles)
+- big model trained in 3.5 days on 8 P100s, so way cheaper than what it beat
 
-## Results
-
-- 28.4 BLEU on WMT 2014 English–German and 41.8 on English–French, better than the
-  previous best including ensembles.
-- The big model trained in 3.5 days on eight P100 GPUs, a fraction of the cost of the
-  systems it beat.
-
-## What I took from it
-
-The thing that made it win was less the accuracy than the parallelism. With no
-recurrence, a whole sequence goes through the layer at once, so the model scales with
-hardware in a way RNNs never did. Most of what came after is this architecture made
-bigger.
-
-The cost is that attention is quadratic in sequence length, which is still the main
-thing people are trying to get around.
+**thoughts:**
+- honestly the parallelism seems like the bigger deal than the BLEU scores. no recurrence = whole sequence goes through at once = it scales with hardware
+- the downside is attention is quadratic in sequence length (still the thing everyone is trying to get around?)

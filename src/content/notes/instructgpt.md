@@ -5,39 +5,22 @@ year: 2022
 venue: NeurIPS 2022
 url: https://arxiv.org/abs/2203.02155
 tags: [safety, nlp]
-summary: Fine-tuning GPT-3 on human preferences produced a 1.3B-parameter model that people preferred over the original 175B one. This is the recipe behind modern chat assistants.
+summary: "fine-tuned gpt-3 on human preferences and people liked the 1.3B version better than the original 175B one. basically the recipe behind chat assistants"
 ---
 
-## The question
+**problem:** a model trained to predict internet text isn't trained to do what you ask. it'll make stuff up, ignore instructions, be toxic, bc all of that is in the data. how do you get it to actually be helpful?
 
-A language model trained to predict internet text isn't trained to do what the user asks.
-It will happily make things up, ignore instructions, or produce toxic text, because all of
-that appears in its training data. How do you get it to be helpful and honest instead?
+**the 3 steps (all driven by human labelers):**
+1. supervised fine-tuning: labelers write good responses, fine-tune on those
+2. reward model: labelers rank multiple outputs for the same prompt, train a separate model to predict the rankings
+3. rl: optimize the language model against the reward model with PPO
 
-## The method
+- side effect: got slightly worse on some standard nlp benchmarks (they call this the "alignment tax"). they reduced it by mixing in updates from the original pretraining objective
 
-Three steps, all driven by human labelers:
+**numbers:**
+- labelers preferred the 1.3B InstructGPT over 175B GPT-3 (100x+ fewer params!!)
+- made stuff up less, less toxic. didn't really help with bias though
 
-1. **Supervised fine-tuning.** Labelers write good responses to prompts, and the model is
-   fine-tuned on them.
-2. **Reward model.** Labelers rank several model outputs for the same prompt. A separate
-   model is trained to predict those rankings.
-3. **Reinforcement learning.** The language model is optimized against the reward model with
-   PPO.
-
-Fine-tuning this way made the model slightly worse on some standard NLP benchmarks. They
-reduced that cost by mixing in updates from the original pre-training objective.
-
-## Results
-
-- Labelers preferred outputs from the 1.3B InstructGPT model over those from 175B GPT-3,
-  despite it having over 100 times fewer parameters.
-- It made things up less often and produced less toxic output. It did not improve much on
-  bias.
-
-## Why it matters
-
-It showed that a lot of what people experience as a model's quality comes from post-training,
-not size. The catch is in step 2. The model is optimized to please a learned imitation of
-human raters, which is not the same as being correct. That gap is the core of my take on
-RLHF.
+**thoughts:**
+- shows a lot of what people think of as "model quality" comes from post-training, not size
+- the catch is step 2. the model is optimized to please a learned imitation of raters, which isn't the same as being right (this is basically my take on rlhf)

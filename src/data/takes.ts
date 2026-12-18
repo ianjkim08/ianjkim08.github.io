@@ -7,7 +7,7 @@ export interface Take {
 export const takes: Take[] = [
   {
     claim: 'a model that refuses too much is a safety failure, not a safe model',
-    topic: 'ai safety (hot take)',
+    topic: 'ai safety',
     body: [
       "the default assumption is that when a model refuses, that's the \"safe\" outcome. i don't think so. every unnecessary refusal teaches people the model is useless for anything slightly sensitive (medical questions, security research, writing about dark topics), so they go to worse tools with no safeguards at all",
       "it also hides what the model can actually do, which makes it harder to evaluate. a refusal isn't a measurement of safety, it's just a measurement of caution",

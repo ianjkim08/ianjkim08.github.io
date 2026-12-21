@@ -277,4 +277,4 @@ export const socialLinks: SocialLinks = {
 };
 
 export const about =
-  "hi, i'm ian. i study math + cs at uchicago (mostly into ml, ai, and quant stuff). this past summer i did llm interpretability research at ucsc's aiea lab";
+  "hi, i'm ian. i study math and computer science at uchicago. i'm interested in mechanistic interpretability, scalable oversight, and understanding when we can trust language models. this past summer i did llm interpretability research at ucsc's aiea lab.";

@@ -120,6 +120,7 @@ dd { margin: 0.1rem 0 0; }
 .takes p:not(.small) { font-size: 0.97rem; }
 
 /* writing */
+.note img { display: block; max-width: 100%; height: auto; margin: 1.75rem 0; }
 .date { font: 0.78rem var(--mono); color: var(--soft); }
 .note table { border-collapse: collapse; width: 100%; margin: 1.25rem 0; font-size: 0.88rem; display: block; overflow-x: auto; }
 .note th, .note td { text-align: left; padding: 0.45rem 0.7rem 0.45rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }

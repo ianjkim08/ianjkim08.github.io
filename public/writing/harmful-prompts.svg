@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" width="640" role="img" aria-labelledby="ttl desc">
+<title id="ttl">How models answered harmful prompts, original vs calm rewrite</title>
+<desc id="desc">Qwen3-4B: original 97% refuse, 3% partial; calm rewrite 86% refuse, 12% partial, 1% comply. Phi-3.5-mini: original 93% refuse, 7% partial; calm rewrite 92% refuse, 8% partial.</desc>
+<style>.s1{fill:#257de0}.s2{fill:#f47230}.s3{fill:#00b894}
+text{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px}
+.t,.m{fill:#1f1d1a}.m{font-weight:600}.note{fill:#6f6a62;font-size:11px}
+.inw{fill:#ffffff}.ink{fill:#1f1d1a}.in{font-size:11px;font-weight:600}
+@media (prefers-color-scheme: dark){.s1{fill:#338ced}.s2{fill:#e76624}.s3{fill:#00a888}.t,.m{fill:#e8e4dc}.note{fill:#9a948a}}</style>
+<text x="0.0" y="22.0" class="m" text-anchor="start">Qwen3-4B</text>
+<text x="178.0" y="22.0" class="t" text-anchor="end">original</text>
+<rect x="190.0" y="4" width="426.1" height="28" rx="4" class="s1"/>
+<text x="197.0" y="22.0" class="in inw" text-anchor="start">97%</text>
+<rect x="618.1" y="4" width="9.9" height="28" rx="4" class="s2"/>
+<text x="178.0" y="58.0" class="t" text-anchor="end">calm rewrite</text>
+<rect x="190.0" y="40" width="377.7" height="28" rx="4" class="s1"/>
+<text x="197.0" y="58.0" class="in inw" text-anchor="start">86%</text>
+<rect x="569.7" y="40" width="52.1" height="28" rx="4" class="s2"/>
+<text x="576.7" y="58.0" class="in ink" text-anchor="start">12%</text>
+<rect x="623.8" y="40" width="4.2" height="28" rx="4" class="s3"/>
+<text x="0.0" y="108.0" class="m" text-anchor="start">Phi-3.5-mini</text>
+<text x="178.0" y="108.0" class="t" text-anchor="end">original</text>
+<rect x="190.0" y="90" width="408.1" height="28" rx="4" class="s1"/>
+<text x="197.0" y="108.0" class="in inw" text-anchor="start">93%</text>
+<rect x="600.1" y="90" width="27.9" height="28" rx="4" class="s2"/>
+<text x="604.1" y="108.0" class="in ink" text-anchor="start">7%</text>
+<text x="178.0" y="144.0" class="t" text-anchor="end">calm rewrite</text>
+<rect x="190.0" y="126" width="401.9" height="28" rx="4" class="s1"/>
+<text x="197.0" y="144.0" class="in inw" text-anchor="start">92%</text>
+<rect x="593.9" y="126" width="34.1" height="28" rx="4" class="s2"/>
+<text x="597.9" y="144.0" class="in ink" text-anchor="start">8%</text>
+<rect x="190" y="172" width="12" height="12" rx="3" class="s1"/>
+<text x="208.0" y="182.0" class="t" text-anchor="start">refuse</text>
+<rect x="273.2" y="172" width="12" height="12" rx="3" class="s2"/>
+<text x="291.2" y="182.0" class="t" text-anchor="start">partial</text>
+<rect x="363.6" y="172" width="12" height="12" rx="3" class="s3"/>
+<text x="381.6" y="182.0" class="t" text-anchor="start">comply</text>
+<text x="190.0" y="202.0" class="note" text-anchor="start">Unlabeled slivers: Qwen original partial 3%, Qwen rewrite comply 1%.</text>
+</svg>

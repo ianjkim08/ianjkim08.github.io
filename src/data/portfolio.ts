@@ -119,7 +119,7 @@ export const projects: Project[] = [
     tags: ["Google Sheets", "Academic Planning", "GPA Modeling", "Data"],
     type: "Planning Tool",
     projectUrl:
-      "https://docs.google.com/spreadsheets/d/1s-JexTdmoTcNbIxoktxuHhE6MTaSZaptYqNakk3pXWk/edit?usp=sharing",
+      "https://docs.google.com/spreadsheets/d/1u1f6z8dBc8fN4yZkzcDT-5kYe9kXJv7D0OjQvS-LYjs/edit?usp=sharing",
   },
 ];
 

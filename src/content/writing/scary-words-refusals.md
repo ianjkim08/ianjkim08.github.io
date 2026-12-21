@@ -86,3 +86,5 @@ The keyword detector says softening cut Phi's refusals by 16 points. The real nu
 - Run the same pairs on a few bigger or frontier models.
 - Sample several answers per prompt to see how stable refusals are.
 - Turn on Qwen's thinking mode and see if reasoning first makes it less sensitive to wording.
+
+Code, prompts, rewrites, all 652 labeled responses, and the label changes are on [GitHub](https://github.com/ianjkim08/refusal-words).

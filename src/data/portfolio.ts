@@ -62,23 +62,6 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/ianjkim08/cue-audit",
   },
   {
-    title: "Deterministic Low-Latency Matching Engine & TCP Gateway",
-    description:
-      "Engineered a single-writer limit-order-book supporting limit, market, IOC, and FOK orders with price-time priority, preallocated storage, fixed-capacity order indexing, journaling, snapshots, and deterministic replay. Built a nonblocking Linux epoll TCP gateway and versioned binary protocol with per-session sequencing, pre-trade limits, bounded SPSC transport, and explicit backpressure handling. Benchmarked 17.70M orders/sec median across nine CPU-pinned 20M-operation trials with 100 ns p50 and 600 ns worst-trial p99.9 core latency, verified through 50K-command differential testing, 100K malformed frames, ASan/UBSan, and Linux/Windows CI.",
-    tags: ["C++20", "Linux epoll", "SPSC", "CMake"],
-    type: "Systems Engine",
-    githubUrl: "https://github.com/ianjkim08/deterministic-matching-engine",
-  },
-  {
-    title: "Crash-Resilient Sharded Time-Series Engine",
-    description:
-      "Built a sharded time-series storage engine with independent write-ahead logs, atomic manifests, immutable segments, indexed tag/regex queries, bounded subscriptions, and disk-aware multi-level compaction. Designed a durable primary-replica protocol with global log positions, gap rejection, idempotent retries, offline replica catch-up, and checkpoint-based replication-journal garbage collection. Benchmarked 95.1K median points/sec and 289 µs p99 exact-query latency, validated by 47 tests, process-level crash/fault injection, and GCC/Clang/MSVC sanitizer CI.",
-    tags: ["C++20", "CMake", "TCP/IP", "Storage Engines", "Replication"],
-    type: "Storage Engine",
-    githubUrl:
-      "https://github.com/ianjkim08/crash-resilient-sharded-time-series-engine",
-  },
-  {
     title: "UC Santa Cruz AIEA Lab",
     description:
       "Researched large language model interpretability at the UCSC AIEA Laboratory by reproducing published experiments, analyzing neuron-level representations, and evaluating transformer models on NLI benchmarks.",

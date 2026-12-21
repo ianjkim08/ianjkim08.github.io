@@ -40,6 +40,7 @@ const isNotes = path.startsWith('/notes/')
     <header class="top">
       <a class="name" href="/">Ian Kim</a>
       <nav>
+        <a href="/writing/" aria-current={path.startsWith('/writing/') ? 'page' : undefined}>writing</a>
         <a href="/notes/" aria-current={isNotes ? 'page' : undefined}>notes</a>
         <a href="/takes/" aria-current={path.startsWith('/takes/') ? 'page' : undefined}>takes</a>
         <a href="/Ian_Kim_Resume.pdf">resume</a>

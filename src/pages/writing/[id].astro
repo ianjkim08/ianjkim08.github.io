@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from 'astro:content'
+import Page from '../../layouts/Page.astro'
+
+export async function getStaticPaths() {
+  const posts = await getCollection('writing')
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }))
+}
+
+const { post } = Astro.props
+const { Content } = await render(post)
+const date = post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
+---
+
+<Page title={`${post.data.title} — Ian Kim`} description={post.data.summary}>
+  <a class="back" href="/writing/">&larr; all writing</a>
+  <div class="head">
+    <h1>{post.data.title}</h1>
+    <div class="date">{date}</div>
+  </div>
+  <article class="note">
+    <Content />
+  </article>
+</Page>

@@ -119,6 +119,12 @@ dd { margin: 0.1rem 0 0; }
 .takes h2 { margin: 0 0 0.75rem; font-size: 1.15rem; }
 .takes p:not(.small) { font-size: 0.97rem; }
 
+/* writing */
+.date { font: 0.78rem var(--mono); color: var(--soft); }
+.note table { border-collapse: collapse; width: 100%; margin: 1.25rem 0; font-size: 0.88rem; display: block; overflow-x: auto; }
+.note th, .note td { text-align: left; padding: 0.45rem 0.7rem 0.45rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.note th { font: 0.75rem var(--mono); color: var(--soft); font-weight: 400; }
+
 /* controls */
 .tools {
   display: flex;

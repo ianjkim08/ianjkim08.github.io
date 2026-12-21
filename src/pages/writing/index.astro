@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content'
+import Page from '../../layouts/Page.astro'
+
+const posts = (await getCollection('writing')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })
+---
+
+<Page title="Writing — Ian Kim" description="Longer posts by Ian Kim, mostly about AI safety.">
+  <h1>writing</h1>
+  <p class="lead">longer posts, mostly small ai safety experiments</p>
+
+  <ul class="list">
+    {
+      posts.map((p) => (
+        <li>
+          <span class="yr">{p.data.date.getUTCFullYear()}</span>
+          <div>
+            <a class="t" href={`/writing/${p.id}/`}>{p.data.title}</a>
+            <p>{p.data.summary}</p>
+            <div class="small">{fmt(p.data.date)}</div>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</Page>

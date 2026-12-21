@@ -45,6 +45,23 @@ export interface SocialLinks {
 
 export const projects: Project[] = [
   {
+    title: "Lexical Triggers in LLM Refusals",
+    description:
+      "Tested whether LLM refusals track meaning or surface wording by rewriting 163 XSTest prompts with only the trigger word changed and comparing paired responses from Qwen3-4B and Phi-3.5-mini. Softened harmful prompts cut Qwen's refusal rate from 97.3% to 86.3% (exact McNemar p = 0.02), driven by benign reinterpretation rather than harmful compliance (1 of 292 responses). A keyword-based refusal detector exaggerated the effect for Phi (a 16-point drop vs. 1 point under careful labels); LLM-judge labels agreed with hand labels on 39 of 40 responses.",
+    tags: ["Python", "Transformers", "SciPy", "Statistical Inference"],
+    type: "AI Safety Research",
+    githubUrl: "https://github.com/ianjkim08/refusal-words",
+    projectUrl: "/writing/scary-words-refusals/",
+  },
+  {
+    title: "Cue Audit",
+    description:
+      "Tested whether a language model's internal activations could predict safety policy violations before generation across Qwen3 and SmolLM2 models (360M–1.7B parameters). Built an evaluation pipeline that recorded predictions before generation and tested their reliability using shuffled labels and changes to safety policies. Identified overconfidence under distribution shift and reduced mean Brier loss by 35.5% across 768 new responses (p < 0.001), though a simple lookup baseline still performed best overall.",
+    tags: ["Python", "PyTorch", "Transformers", "Statistical Inference"],
+    type: "AI Safety Research",
+    githubUrl: "https://github.com/ianjkim08/cue-audit",
+  },
+  {
     title: "Deterministic Low-Latency Matching Engine & TCP Gateway",
     description:
       "Engineered a single-writer limit-order-book supporting limit, market, IOC, and FOK orders with price-time priority, preallocated storage, fixed-capacity order indexing, journaling, snapshots, and deterministic replay. Built a nonblocking Linux epoll TCP gateway and versioned binary protocol with per-session sequencing, pre-trade limits, bounded SPSC transport, and explicit backpressure handling. Benchmarked 17.70M orders/sec median across nine CPU-pinned 20M-operation trials with 100 ns p50 and 600 ns worst-trial p99.9 core latency, verified through 50K-command differential testing, 100K malformed frames, ASan/UBSan, and Linux/Windows CI.",
@@ -107,6 +124,16 @@ export const projects: Project[] = [
 ];
 
 export const employment: Employment[] = [
+  {
+    title: "AI Researcher",
+    company: "Algoverse AI Research Program",
+    location: "Remote",
+    date: "July 2026 – Present",
+    details: [
+      "Co-leading two research manuscripts on sparse autoencoders (SAEs) and state space models (SSMs) with a focus on mechanistic interpretability and neural representations, both in preparation for workshop submission.",
+      "Investigating how sparse autoencoders identify interpretable features in neural networks and how these features relate to model behavior.",
+    ],
+  },
   {
     title: "Machine Learning Research Intern",
     company: "University of California, Santa Cruz AIEA Laboratory",

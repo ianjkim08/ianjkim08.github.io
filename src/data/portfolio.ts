@@ -140,8 +140,8 @@ export const employment: Employment[] = [
     location: "Santa Cruz, CA",
     date: "June 2026 – Sept. 2026",
     details: [
-      "Conducted research under Dr. Leilani Gilpin on large language model (LLM) interpretability, reproduced published experiments, and analyzed neuron-level representations using PyTorch and Hugging Face.",
-      "Fine-tuned and evaluated transformer models on Natural Language Inference (NLI) benchmarks, leveraging GPU computing and reproducible machine learning workflows.",
+      "Reproduced published experiments on how individual neurons encode information in language models under Dr. Leilani Gilpin.",
+      "Fine-tuned and evaluated transformer models on natural language inference (NLI) benchmarks using PyTorch and Hugging Face Transformers.",
     ],
     url: "https://aiea-lab.github.io/",
   },
@@ -151,9 +151,9 @@ export const employment: Employment[] = [
     location: "South Bend, IN",
     date: "June 2025 – Aug. 2025",
     details: [
-      "Conducted quantitative research on relationships between corporate practices, performance, and stakeholder outcomes.",
-      "Applied linear regression and data visualization in R to analyze how governance, compensation, and investment decisions relate to financial and social performance.",
-      "Presented regression methodology, limitations, and business implications to faculty and fellows at a research symposium.",
+      "Investigated how corporate governance, compensation, and investment decisions relate to financial and social performance.",
+      "Applied linear regression and data visualization in R to examine links between corporate practices and stakeholder outcomes.",
+      "Presented research findings, methodological limitations, and business implications to faculty and fellows at a research symposium.",
     ],
   },
   {
@@ -167,13 +167,13 @@ export const employment: Employment[] = [
     ],
   },
   {
-    title: "Math Instructor",
+    title: "Mathematics Instructor",
     company: "Mathnasium",
     location: "Houston, TX",
     date: "July 2024 – Feb. 2025",
     details: [
       "Taught 200+ students, ranging from grades K-12, in small group instruction across arithmetic, algebra, and geometry.",
-      "Instructed up to 6 students simultaneously while adapting explanations to different learning styles.",
+      "Adapted explanations to individual learning needs while instructing up to six students simultaneously.",
     ],
   },
 ];
@@ -186,7 +186,7 @@ export const education: Education[] = [
     date: "Expected June 2029",
     details: [
       { label: "Specializations", value: "Machine Learning" },
-      { label: "Activities", value: "AI, CS, & Data Science Career Cohort; UChicago ACM; Derivatives of Data Science; UChicago Poker Club" },
+      { label: "Activities", value: "AI, CS, & Data Science Career Cohort; UChicago ACM; Derivatives of Data Science; UChicago Poker Group" },
       { label: "Planned Coursework", value: "Data Structures & Algorithms; Systems Programming; Abstract Linear Algebra; Statistical Methods & Applications; Honors Proof-Based Calculus I–III" },
       { label: "Honors", value: "University Scholar (Merit Scholarship)" },
     ],
@@ -270,16 +270,16 @@ export const honors: Honor[] = [
 
 export const skills: SkillCategory[] = [
   {
-    category: "Languages",
-    items: ["C++", "Python", "TypeScript", "Java", "JavaScript", "SQL", "HTML/CSS"],
+    category: "AI Safety & ML",
+    items: ["Mechanistic Interpretability", "Sparse Autoencoders", "Activation Probing", "LLM Evaluation", "Fine-Tuning"],
   },
   {
-    category: "ML & Systems",
-    items: ["PyTorch", "Hugging Face Transformers", "TensorFlow", "Docker", "Linux", "Git", "CMake", "PostgreSQL"],
+    category: "Statistics",
+    items: ["Hypothesis Testing", "Linear Regression", "Experimental Design", "Calibration Analysis", "ANOVA"],
   },
   {
-    category: "Frameworks",
-    items: ["React", "FastAPI"],
+    category: "Languages & Tools",
+    items: ["Python", "C++", "R", "SQL", "Java", "PyTorch", "Hugging Face Transformers", "NumPy", "Pandas", "Git", "Linux", "Docker"],
   },
   {
     category: "Certifications",

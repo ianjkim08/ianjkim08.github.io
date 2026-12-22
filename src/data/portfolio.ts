@@ -47,7 +47,7 @@ export const projects: Project[] = [
   {
     title: "Lexical Triggers in LLM Refusals",
     description:
-      "Tested whether LLM refusals track meaning or surface wording by rewriting 163 XSTest prompts with only the trigger word changed and comparing paired responses from Qwen3-4B and Phi-3.5-mini. Softened harmful prompts cut Qwen's refusal rate from 97.3% to 86.3% (exact McNemar p = 0.02), driven by benign reinterpretation rather than harmful compliance (1 of 292 responses). A keyword-based refusal detector exaggerated the effect for Phi (a 16-point drop vs. 1 point under careful labels); LLM-judge labels agreed with hand labels on 39 of 40 responses.",
+      "Evaluated 652 responses from Qwen3-4B and Phi-3.5-mini across 163 paired XSTest prompts to isolate the effect of wording on refusal behavior. Softening harmful prompts reduced Qwen's refusal rate from 97.3% to 86.3% (p = 0.02), driven by benign reinterpretation rather than harmful compliance (1 of 292 responses across both models). A keyword-based detector reported a 16-point drop in Phi's refusal rate versus 1 point under reviewed labels; LLM-judge labels were verified against manual annotations (39/40 agreement).",
     tags: ["Python", "Transformers", "SciPy", "Statistical Inference"],
     type: "AI Safety Research",
     githubUrl: "https://github.com/ianjkim08/refusal-words",
@@ -56,7 +56,7 @@ export const projects: Project[] = [
   {
     title: "Cue Audit",
     description:
-      "Tested whether a language model's internal activations could predict safety policy violations before generation across Qwen3 and SmolLM2 models (360M–1.7B parameters). Built an evaluation pipeline that recorded predictions before generation and tested their reliability using shuffled labels and changes to safety policies. Identified overconfidence under distribution shift and reduced mean Brier loss by 35.5% across 768 new responses (p < 0.001), though a simple lookup baseline still performed best overall.",
+      "Evaluated whether internal LLM activations could predict confidential information disclosure before generation across 1,536 responses from Qwen3 and SmolLM2. Removing prompt length as a forecast feature reduced Brier loss by 34% but decreased detected disclosures from 144 to 102 at a fixed 192-review budget. Under new policies and prompt wording, both forecasts detected 133 disclosures despite lower Brier loss for the revised forecast.",
     tags: ["Python", "PyTorch", "Transformers", "Statistical Inference"],
     type: "AI Safety Research",
     githubUrl: "https://github.com/ianjkim08/cue-audit",
@@ -113,8 +113,8 @@ export const employment: Employment[] = [
     location: "Remote",
     date: "July 2026 – Present",
     details: [
-      "Co-leading two research manuscripts on sparse autoencoders (SAEs) and state space models (SSMs) with a focus on mechanistic interpretability and neural representations, both in preparation for workshop submission.",
-      "Investigating how sparse autoencoders identify interpretable features in neural networks and how these features relate to model behavior.",
+      "Co-authoring two research manuscripts on sparse autoencoder (SAE) steering under quantization and memory interventions in state-space models (SSMs), targeting workshop submission.",
+      "Testing whether steering effects persist across 5 quantization settings using 14 SAE features in Gemma 2 2B and 200 evaluation prompts.",
     ],
   },
   {
@@ -123,20 +123,20 @@ export const employment: Employment[] = [
     location: "Santa Cruz, CA",
     date: "June 2026 – Sept. 2026",
     details: [
-      "Reproduced published experiments on how individual neurons encode information in language models under Dr. Leilani Gilpin.",
-      "Fine-tuned and evaluated transformer models on natural language inference (NLI) benchmarks using PyTorch and Hugging Face Transformers.",
+      "Evaluated compositional explanations for 30 classifier neurons across 3,000 examples under Dr. Leilani Gilpin.",
+      "Identified prediction bias in fine-tuned SmolLM2, which classified 98.4% of 192 SNLI examples as entailment.",
     ],
     url: "https://aiea-lab.github.io/",
   },
   {
-    title: "Research Intern",
+    title: "Leadership Seminar Scholar",
     company: "University of Notre Dame",
     location: "South Bend, IN",
     date: "June 2025 – Aug. 2025",
     details: [
-      "Investigated how corporate governance, compensation, and investment decisions relate to financial and social performance.",
-      "Applied linear regression and data visualization in R to examine links between corporate practices and stakeholder outcomes.",
-      "Presented research findings, methodological limitations, and business implications to faculty and fellows at a research symposium.",
+      "Selected as 1 of 30 students for the fully funded “Business: What Is It Good For?” seminar (< 6% acceptance rate).",
+      "Applied linear regression in R to examine how corporate governance, compensation, and investment relate to firm performance.",
+      "Presented findings and methodological limitations to faculty and fellows at a research symposium.",
     ],
   },
   {
@@ -145,8 +145,8 @@ export const employment: Employment[] = [
     location: "Houston, TX",
     date: "Sept. 2024 – Apr. 2025",
     details: [
-      "Authored a mixed-methods study of generational differences in Korean-American views on reunification.",
-      "Performed statistical analyses (ANOVA, chi-square, Cohen’s d) in SPSS to identify significant generational differences.",
+      "Authored a bilingual survey of 50 Korean Americans across four generations in Greater Houston on Korean reunification.",
+      "Used ANOVA in SPSS to identify generational differences in perceived importance (p < 0.001), with mean ratings of 3.63 vs. 1.50 out of 5 for the oldest and youngest cohorts.",
     ],
   },
   {
